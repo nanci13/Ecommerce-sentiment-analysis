@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Result - SentimentApp{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Sentiment Analysis Result</h2>
+    <div class="card p-4 mx-auto" style="max-width: 600px;">
+        <p><strong>Original Comment:</strong> {{ comment }}</p>
+        <p><strong>Detected Language:</strong> {{ lang }}</p>
+        <p><strong>VADER Sentiment:</strong> <span class="badge bg-success">{{ vader }}</span></p>
+        <p><strong>TextBlob Sentiment:</strong> <span class="badge bg-warning text-dark">{{ textblob }}</span></p>
+        <p><strong>Naive Bayes Sentiment:</strong> <span class="badge bg-info text-dark">{{ nb }}</span></p>
+        <a href="{{ url_for('home') }}" class="btn btn-primary mt-3">Analyze Another Comment</a>
+    </div>
+</div>
+{% endblock %}

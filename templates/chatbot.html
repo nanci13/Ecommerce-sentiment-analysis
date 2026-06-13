@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Chatbot - SentimentApp{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Chatbot</h2>
+    <form action="{{ url_for('chatbot') }}" method="POST" class="mx-auto" style="max-width: 600px;">
+        <div class="mb-3">
+            <input type="text" class="form-control" name="message" placeholder="Say something..." required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Send</button>
+    </form>
+
+    {% if response %}
+    <div class="card mt-4 p-3 mx-auto" style="max-width: 600px;">
+        <p><strong>You:</strong> {{ user_input }}</p>
+        <p><strong>Bot:</strong> {{ response }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

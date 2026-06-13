@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Home - SentimentApp{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Enter a Comment for Sentiment Analysis</h2>
+    <form action="{{ url_for('analyze') }}" method="POST">
+        <div class="mb-3">
+            <textarea class="form-control" name="comment" rows="4" placeholder="Type your comment here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Analyze</button>
+    </form>
+</div>
+{% endblock %}
+
+

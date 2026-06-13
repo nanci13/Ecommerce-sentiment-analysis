@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Register - SentimentApp{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Register</h2>
+    <form action="{{ url_for('register') }}" method="POST" class="mx-auto" style="max-width: 400px;">
+        <div class="mb-3">
+            <input type="text" class="form-control" name="username" placeholder="Username" required>
+        </div>
+        <div class="mb-3">
+            <input type="password" class="form-control" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Register</button>
+        <p class="mt-3 text-center">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </form>
+</div>
+{% endblock %}
+

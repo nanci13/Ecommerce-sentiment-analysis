@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SentimentApp{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Your Dashboard</h2>
+    
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <canvas id="pieChart"></canvas>
+        </div>
+        <div class="col-md-6">
+            <canvas id="timelineChart"></canvas>
+        </div>
+    </div>
+
+    <hr class="my-5">
+    <h4>All Comments</h4>
+    {% if comments %}
+    <ul class="list-group">
+        {% for c in comments %}
+        <li class="list-group-item">
+            <strong>{{ c.comment }}</strong> <br>
+            VADER: {{ c.vader }}, TextBlob: {{ c.textblob }}, NB: {{ c.nb }} <br>
+            <small>{{ c.date.strftime('%Y-%m-%d %H:%M') }}</small>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-center text-muted">No comments yet. Go to Home and add some comments!</p>
+    {% endif %}
+</div>
+
+<script>
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Positive', 'Negative', 'Neutral'],
+            datasets: [{
+                data: [{{ stats['positive'] }}, {{ stats['negative'] }}, {{ stats['neutral'] }}],
+                backgroundColor: ['#28a745', '#dc3545', '#ffc107']
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+    new Chart(timelineCtx, {
+        type: 'line',
+        data: {
+            labels: {{ timeline_labels | tojson }},
+            datasets: [{
+                label: 'Sentiment Timeline (VADER)',
+                data: {{ timeline_values | tojson }},
+                borderColor: '#007bff',
+                fill: false,
+                tension: 0.3,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { ticks: { stepSize: 1 }, min: -1, max: 1 } }
+        }
+    });
+</script>
+{% endblock %}
